@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Court | BCB</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        body::before {
+            content: '🎾';
+            position: absolute;
+            top: 10%;
+            right: 5%;
+            font-size: 6em;
+            opacity: 0.1;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        .header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .court-info {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .court-info p {
+            color: #333;
+            margin: 8px 0;
+            font-weight: 600;
+        }
+        .court-info span {
+            color: #667eea;
+            font-size: 1.2em;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        .court-types {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .court-type-option {
+            position: relative;
+        }
+        .court-type-option input[type="radio"] {
+            display: none;
+        }
+        .court-type-label {
+            display: block;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .court-type-option input[type="radio"]:checked + .court-type-label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+        .duration-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .duration-selector button {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+        .duration-selector button:hover {
+            background: #764ba2;
+        }
+        .duration-selector input {
+            width: 60px;
+            text-align: center;
+        }
+        .price-display {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .price-display p {
+            color: #333;
+            margin: 8px 0;
+        }
+        .price-display .total {
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+        button[type="submit"] {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .back-btn {
+            flex: 1;
+            padding: 12px;
+            background: #999;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1em;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover {
+            background: #777;
+            transform: translateY(-2px);
+        }
+    </style>
+    <script>
+        function updatePrice() {
+            var hourlyRate = parseFloat(document.querySelector('[data-rate]').dataset.rate);
+            var duration = parseInt(document.getElementById('duration').value);
+            var total = (hourlyRate * duration).toFixed(2);
+            document.getElementById('total-price').textContent = '₹' + total;
+        }
+
+        function changeDuration(change) {
+            var input = document.getElementById('duration');
+            var value = parseInt(input.value) + change;
+            if (value < 1) value = 1;
+            if (value > 12) value = 12;
+            input.value = value;
+            updatePrice();
+        }
+
+        window.onload = function() {
+            updatePrice();
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏸 Book a Court</h1>
+        </div>
+
+        <div class="court-info">
+            <p>Court #{{ court.court_number }}</p>
+            <p>Hourly Rate: <span data-rate="{{ court.hourly_rate }}">₹{{ court.hourly_rate }}</span></p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Select Court Type</label>
+                <div class="court-types">
+                    <div class="court-type-option">
+                        <input type="radio" id="wooden" name="court_type" value="wooden" required>
+                        <label for="wooden" class="court-type-label">
+                            <div>�</div>
+                            <strong>Court 1</strong>
+                        </label>
+                    </div>
+                    <div class="court-type-option">
+                        <input type="radio" id="synthetic" name="court_type" value="synthetic" required>
+                        <label for="synthetic" class="court-type-label">
+                            <div>🎾</div>
+                            <strong>Court 2</strong>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="player">Select Player</label>
+                <select id="player" name="player_id" required>
+                    <option value="">-- Select a Player --</option>
+                    {% for player in players %}
+                        <option value="{{ player.id }}">{{ player.name }} ({{ player.phone }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Booking Date</label>
+                <input type="date" id="date" name="booking_date" min="{{ min_date }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Booking Time</label>
+                <input type="time" id="time" name="booking_time" required>
+            </div>
+
+            <div class="form-group">
+                <label>Duration (Hours)</label>
+                <div class="duration-selector">
+                    <button type="button" onclick="changeDuration(-1)">−</button>
+                    <input type="number" id="duration" name="duration_hours" min="1" max="12" value="1" onchange="updatePrice()">
+                    <button type="button" onclick="changeDuration(1)">+</button>
+                </div>
+            </div>
+
+            <div class="price-display">
+                <p>Hourly Rate: ₹{{ court.hourly_rate }}</p>
+                <p class="total">Total: <span id="total-price">₹{{ court.hourly_rate }}</span></p>
+            </div>
+
+            <div class="buttons">
+                <button type="submit">Confirm Booking</button>
+                <a href="{% url 'court_booking' %}" class="back-btn">← Back</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

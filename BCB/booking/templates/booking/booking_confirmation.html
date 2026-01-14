@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation | BCB</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+        }
+        .success-header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            padding: 40px 20px;
+            border-radius: 15px;
+            color: white;
+        }
+        .checkmark {
+            font-size: 5em;
+            margin-bottom: 15px;
+            animation: bounce 1s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        h1 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        .booking-details {
+            background: #f0f4ff;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            color: #555;
+            font-weight: 600;
+        }
+        .detail-value {
+            color: #667eea;
+            font-weight: 700;
+        }
+        .payment-info {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .payment-info h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        .payment-info p {
+            color: #856404;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .payment-amount {
+            font-size: 1.5em;
+            color: #856404;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+        .booking-number {
+            background: #e8f4f8;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .booking-number p {
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .booking-id {
+            color: #17a2b8;
+            font-size: 1.3em;
+            font-weight: 700;
+            font-family: monospace;
+        }
+        .instructions {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .instructions h3 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        .instructions ol {
+            color: #155724;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        .buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1em;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        .share-section {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 2px dashed #667eea;
+        }
+        .share-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .share-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .share-btn {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.9em;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .share-btn:hover {
+            transform: translateY(-2px);
+        }
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+        }
+        .whatsapp-btn:hover {
+            background: #20ba58;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+        .email-btn {
+            background: #ea4335;
+            color: white;
+        }
+        .email-btn:hover {
+            background: #c5221f;
+            box-shadow: 0 5px 15px rgba(234, 67, 53, 0.4);
+        }
+        .copy-btn {
+            background: #1f2937;
+            color: white;
+        }
+        .copy-btn:hover {
+            background: #111827;
+            box-shadow: 0 5px 15px rgba(31, 41, 55, 0.4);
+        }
+        .download-btn {
+            background: #667eea;
+            color: white;
+            width: 100%;
+            padding: 12px;
+        }
+        .download-btn:hover {
+            background: #764ba2;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .copy-feedback {
+            display: none;
+            text-align: center;
+            color: #27ae60;
+            font-weight: 600;
+            margin-top: 10px;
+            animation: fadeInOut 3s ease-in-out;
+        }
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}" style="margin-bottom: 20px; padding: 15px; border-radius: 8px; background: #e8f5e9; color: #2e7d32; border-left: 4px solid #2e7d32; font-weight: 600;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="success-header">
+            <div class="checkmark">✓</div>
+            <h1>Booking Confirmed!</h1>
+            <p class="subtitle">Your court booking has been successfully confirmed</p>
+        </div>
+
+        <div class="booking-number">
+            <p>Booking Reference Number</p>
+            {% if booking %}
+                <div class="booking-id">BOOKING-{{ booking.id }}</div>
+            {% else %}
+                <div class="booking-id">BOOKING-SUCCESS</div>
+            {% endif %}
+        </div>
+
+        <div class="booking-details">
+            {% if booking %}
+                <div class="detail-row">
+                    <span class="detail-label">Player Name:</span>
+                    <span class="detail-value">{{ booking.player.name }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Court:</span>
+                    <span class="detail-value">{% if booking.court %}{{ booking.court.get_court_type_display }}{% else %}Court Booking{% endif %}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Date:</span>
+                    <span class="detail-value">{{ booking.booking_date }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Time:</span>
+                    <span class="detail-value">{{ booking.booking_time }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Duration:</span>
+                    <span class="detail-value">{{ booking.duration_hours }} hour(s)</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Total Amount:</span>
+                    <span class="detail-value" style="color: #27ae60; font-weight: 600;">₹{{ booking.total_amount }}</span>
+                </div>
+            {% elif session_booking %}
+                <div class="detail-row">
+                    <span class="detail-label">Player Name:</span>
+                    <span class="detail-value">{{ session_booking.player_name }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Court:</span>
+                    <span class="detail-value">{{ session_booking.court_type|title }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Date:</span>
+                    <span class="detail-value">{{ session_booking.booking_date }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Time:</span>
+                    <span class="detail-value">{{ session_booking.booking_time }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Duration:</span>
+                    <span class="detail-value">{{ session_booking.duration }} hour(s)</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Total Amount:</span>
+                    <span class="detail-value" style="color: #27ae60; font-weight: 600;">₹{{ session_booking.total_amount }}</span>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="payment-info">
+            <h3>💰 Payment Information</h3>
+            <p><strong>Payment Status:</strong> Pending (Offline Payment)</p>
+            <p>Please pay the amount when you arrive at the court. Our staff will collect the payment before you start playing.</p>
+            <div class="payment-amount">
+                {% if booking %}
+                    Amount to Pay: <strong>₹{{ booking.total_amount }}</strong>
+                {% elif session_booking %}
+                    Amount to Pay: <strong>₹{{ session_booking.total_amount }}</strong>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 Next Steps</h3>
+            <ol>
+                <li>Save your booking reference number</li>
+                <li>Arrive at the badminton court 10 minutes before your scheduled time</li>
+                <li>Show this confirmation to our staff</li>
+                <li>{% if booking %}Make offline payment of ₹{{ booking.total_amount }}{% elif session_booking %}Make offline payment of ₹{{ session_booking.total_amount }}{% endif %}</li>
+                <li>Enjoy your game! 🏸</li>
+            </ol>
+        </div>
+
+        <div class="share-section">
+            <h3>📤 Share Your Booking</h3>
+            <div class="share-buttons">
+                <button class="share-btn whatsapp-btn" onclick="shareOnWhatsApp()">
+                    💬 WhatsApp
+                </button>
+                <button class="share-btn email-btn" onclick="shareViaEmail()">
+                    📧 Email
+                </button>
+                <button class="share-btn copy-btn" onclick="copyToClipboard()">
+                    📋 Copy
+                </button>
+            </div>
+            <a href="{% if booking %}{% url 'download_booking_pdf' booking.id %}{% else %}#{% endif %}" class="share-btn download-btn" style="width: 100%;">
+                📥 Download PDF
+            </a>
+            <div class="copy-feedback" id="copyFeedback">✓ Copied to clipboard!</div>
+        </div>
+
+        <div class="buttons">
+            <a href="{% url 'my_bookings' %}" class="btn btn-primary">View My Bookings</a>
+            <a href="{% url 'court_booking' %}" class="btn btn-secondary">Book Another Court</a>
+        </div>
+    </div>
+
+    <script>
+        function getBookingDetails() {
+            const bookingRef = '{% if booking %}BOOKING-{{ booking.id }}{% else %}BOOKING-SUCCESS{% endif %}';
+            const playerName = '{% if booking %}{{ booking.player.name }}{% else %}{{ session_booking.player_name }}{% endif %}';
+            const courtType = '{% if booking %}{{ booking.court.get_court_type_display }}{% else %}{{ session_booking.court_type|title }}{% endif %}';
+            const date = '{% if booking %}{{ booking.booking_date }}{% else %}{{ session_booking.booking_date }}{% endif %}';
+            const time = '{% if booking %}{{ booking.booking_time }}{% else %}{{ session_booking.booking_time }}{% endif %}';
+            const amount = '{% if booking %}{{ booking.total_amount }}{% else %}{{ session_booking.total_amount }}{% endif %}';
+            
+            return {
+                ref: bookingRef,
+                player: playerName,
+                court: courtType,
+                date: date,
+                time: time,
+                amount: amount
+            };
+        }
+
+        function shareOnWhatsApp() {
+            const booking = getBookingDetails();
+            const message = `🏸 Badminton Court Booking Confirmation\n\nReference: ${booking.ref}\nPlayer: ${booking.player}\nCourt: ${booking.court}\nDate: ${booking.date}\nTime: ${booking.time}\nAmount: ₹${booking.amount}\n\nSee you on the court!`;
+            const encodedMsg = encodeURIComponent(message);
+            window.open(`https://wa.me/?text=${encodedMsg}`, '_blank');
+        }
+
+        function shareViaEmail() {
+            const booking = getBookingDetails();
+            const subject = `Badminton Court Booking - ${booking.ref}`;
+            const body = `Dear ${booking.player},\n\nYour booking has been confirmed!\n\nBooking Reference: ${booking.ref}\nCourt: ${booking.court}\nDate: ${booking.date}\nTime: ${booking.time}\nTotal Amount: ₹${booking.amount}\n\nPlease arrive 10 minutes before your scheduled time.\n\nRegards,\nBadminton Court Booking`;
+            window.open(`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank');
+        }
+
+        function copyToClipboard() {
+            const booking = getBookingDetails();
+            const text = `🏸 Booking Reference: ${booking.ref}\nCourt: ${booking.court}\nDate: ${booking.date}\nTime: ${booking.time}\nAmount: ₹${booking.amount}`;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const feedback = document.getElementById('copyFeedback');
+                feedback.style.display = 'block';
+                setTimeout(() => {
+                    feedback.style.display = 'none';
+                }, 3000);
+            }).catch(err => {
+                alert('Failed to copy to clipboard');
+            });
+        }
+    </script>
